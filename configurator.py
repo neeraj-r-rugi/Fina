@@ -7,18 +7,20 @@ import json
 
 def take_input(config_file):
     model_name = inquirer.text(
-        message="Enter the name for the model:",
+        message="Enter model name as per provider:",
         validate=lambda result: len(result) > 0 or "Model name cannot be empty"
     ).execute()
     model_provider = inquirer.select(
         message="Select the model provider:",
-        choices=["OpenAI", "Claude", "Google", "Ollama"],
+        choices=["OpenAI", "Anthropic", "Google", "Ollama"],
         default="Google"
     ).execute()
-    api_key = inquirer.text(
-        message="Enter your API key:",
-        validate=lambda result: len(result) > 0 or "API key cannot be empty"
-    ).execute()
+    if model_provider != "Ollama":
+        color_print([("yellow", f"Note: For {model_provider}, you need to provide the API key.")])
+        api_key = inquirer.text(
+            message="Enter your API key:",
+            validate=lambda result: len(result) > 0 or "API key cannot be empty"
+        ).execute()
     
     entry_details = {
         "model_name": model_name,
